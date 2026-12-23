@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carbon Footprint Calculator</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main class="container-fluid calculator py-4">
+
+    <h1 class="text-center">Carbon Footprint Calculator</h1>
+
+    <!-- Tabs, with the Home button on the right -->
+    <div class="d-flex align-items-start mb-4">
+      <ul class="nav nav-tabs flex-grow-1 me-2" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="general-tab" data-bs-toggle="tab" data-bs-target="#general-pane" type="button" role="tab" aria-controls="general-pane" aria-selected="true">General</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-pane" type="button" role="tab" aria-controls="home-pane" aria-selected="false">Home</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="travel-tab" data-bs-toggle="tab" data-bs-target="#travel-pane" type="button" role="tab" aria-controls="travel-pane" aria-selected="false">Travel</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="food-tab" data-bs-toggle="tab" data-bs-target="#food-pane" type="button" role="tab" aria-controls="food-pane" aria-selected="false">Food</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="electronics-tab" data-bs-toggle="tab" data-bs-target="#electronics-pane" type="button" role="tab" aria-controls="electronics-pane" aria-selected="false">Electronic usage</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="shopping-tab" data-bs-toggle="tab" data-bs-target="#shopping-pane" type="button" role="tab" aria-controls="shopping-pane" aria-selected="false">Shopping</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="result-tab" data-bs-toggle="tab" data-bs-target="#result-pane" type="button" role="tab" aria-controls="result-pane" aria-selected="false">Result</button>
+        </li>
+      </ul>
+      <a href="index.html" class="btn btn-green">Home</a>
+    </div>
+
+    <!-- Card: one form per tab, only the active one is visible -->
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-9 col-lg-6">
+        <form class="card" id="calculator-form" novalidate>
+          <div class="card-header text-center" id="card-title">Fill the form below</div>
+
+          <div class="card-body tab-content">
+          <!-- General -->
+          <div class="tab-pane show active" id="general-pane" role="tabpanel" aria-labelledby="general-tab">
+            <div class="row mb-3 align-items-center">
+              <label for="name" class="col-6 col-form-label">Name</label>
+              <div class="col-6"><input type="text" class="form-control" id="name"></div>
+            </div>
+            <div class="row mb-3 align-items-center">
+              <label for="age" class="col-6 col-form-label">Age</label>
+              <div class="col-6"><input type="number" min="0" class="form-control" id="age"></div>
+            </div>
+            <div class="row mb-3 align-items-center">
+              <label for="country" class="col-6 col-form-label">Country</label>
+              <div class="col-6">
+                <select class="form-select" id="country">
+                  <option>Saudi Arabia</option>
+                  <option>Bahrain</option>
+                  <option>Egypt</option>
+                  <option>India</option>
+                  <option>Jordan</option>
+                  <option>Kuwait</option>
+                  <option>Oman</option>
+                  <option>Pakistan</option>
+                  <option>Qatar</option>
+                  <option>United Arab Emirates</option>
+                  <option>United Kingdom</option>
+                  <option>United States</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Home -->
+          <div class="tab-pane" id="home-pane" role="tabpanel" aria-labelledby="home-tab">
+            <div class="row mb-3 align-items-center">
+              <label for="people" class="col-6 col-form-label">People in your home</label>
+              <div class="col-6"><input type="number" min="0" class="form-control" id="people"></div>
+            </div>
+            <div class="row mb-3 align-items-center">
+              <label for="electricity" class="col-6 col-form-label">Electricity per month (kWh)</label>
+              <div class="col-6"><input type="number" min="0" class="form-control" id="electricity"></div>
+            </div>
+          </div>
+
+          <!-- Travel -->
+          <div class="tab-pane" id="travel-pane" role="tabpanel" aria-labelledby="travel-tab">
+            <div class="row mb-3 align-items-center">
+              <label for="car" class="col-6 col-form-label">Car travel per week (km)</label>
+              <div class="col-6"><input type="number" min="0" class="form-control" id="car"></div>
+            </div>
+            <div class="row mb-3 align-items-center">
+              <label for="flights" class="col-6 col-form-label">Return flights per year</label>
+              <div class="col-6"><input type="number" min="0" class="form-control" id="flights"></div>
+            </div>
+          </div>
+
+          <!-- Food -->
+          <div class="tab-pane" id="food-pane" role="tabpanel" aria-labelledby="food-tab">
+            <div class="row mb-3 align-items-center">
+              <label for="diet" class="col-6 col-form-label">Your diet</label>
+              <div class="col-6">
+                <select class="form-select" id="diet">
+                  <option value="2000">Some meat</option>
+                  <option value="2600">Meat every day</option>
+                  <option value="1400">Vegetarian</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Electronic usage -->
+          <div class="tab-pane" id="electronics-pane" role="tabpanel" aria-labelledby="electronics-tab">
+            <div class="row mb-3 align-items-center">
+              <label for="screen" class="col-6 col-form-label">Screen time per day (hours)</label>
+              <div class="col-6"><input type="number" min="0" class="form-control" id="screen"></div>
+            </div>
+          </div>
+
+          <!-- Shopping -->
+          <div class="tab-pane" id="shopping-pane" role="tabpanel" aria-labelledby="shopping-tab">
+            <div class="row mb-3 align-items-center">
+              <label for="clothes" class="col-6 col-form-label">New clothes per month (items)</label>
+              <div class="col-6"><input type="number" min="0" class="form-control" id="clothes"></div>
+            </div>
+          </div>
+
+          <!-- Result -->
+          <div class="tab-pane" id="result-pane" role="tabpanel" aria-labelledby="result-tab">
+            <div class="text-center">
+              <p id="result-name"></p>
+              <p class="result-number"><span id="result-total">0</span> tonnes of CO<sub>2</sub>e per year</p>
+              <p class="small text-muted">This is a rough estimate for learning, not an exact measurement.</p>
+            </div>
+          </div>
+
+          </div>
+
+          <div class="card-footer text-center">
+            <button type="button" class="btn btn-green me-2" id="prev">Prev</button>
+            <button type="submit" class="btn btn-green" id="next">Next</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
