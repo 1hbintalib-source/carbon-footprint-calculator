@@ -1,0 +1,71 @@
+/* Shared by both pages */
+body {
+  font-family: "Noto Serif", Georgia, serif;
+  color: #111111;
+  background-color: #ffffff;
+}
+
+h1 {
+  font-weight: 700;
+}
+
+/* Landing page */
+h2 {
+  margin-bottom: 1rem;
+}
+
+h4 {
+  margin-top: 1.5rem;
+}
+
+.intro {
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+}
+
+.btn-calculate {
+  padding: 0.6rem 2.5rem;
+}
+
+/* Calculator page */
+.calculator {
+  max-width: 1200px;
+}
+
+.nav-tabs .nav-link {
+  color: #6468c0;
+}
+
+.nav-tabs .nav-link.active {
+  color: #111111;
+}
+
+.btn-green,
+.btn-green:hover,
+.btn-green:disabled {
+  color: #ffffff;
+  background-color: #348352;
+  border-color: #348352;
+}
+
+.btn-green:hover {
+  background-color: #286842;
+}
+
+.card-header {
+  color: #ffffff;
+  background-color: #348352;
+}
+
+.card-body {
+  min-height: 210px;
+}
+
+.form-select {
+  text-align: center;
+}
+
+.result-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
